@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xatia Xanım - Doğum Günü</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Georgian:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --deep: #1a0a2e;
+      --rose: #e8a0b0;
+      --cream: #fdf6ee;
+      --ivory: #f5e6d0;
+    }
+
+    body {
+      background: var(--deep);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+    }
+
+    /* Starfield background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--d) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%   { opacity: 0; transform: scale(0.8); }
+      100% { opacity: var(--op); transform: scale(1.2); }
+    }
+
+    /* Floating petals */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+
+    /* Card */
+    .card-wrapper {
+      position: relative;
+      z-index: 10;
+      perspective: 1200px;
+    }
+
+    .card {
+      width: min(420px, 92vw);
+      background: linear-gradient(160deg, #2a0f3f 0%, #1a0a2e 40%, #0f1a2e 100%);
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      border-radius: 24px;
+      padding: 48px 40px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 60px rgba(201,168,76,0.15),
+        0 0 120px rgba(232,160,176,0.08),
+        inset 0 0 40px rgba(201,168,76,0.04);
+      animation: cardIn 1.2s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(60px) rotateX(8deg); }
+      to   { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    /* Gold corner ornaments */
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 70px; height: 70px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .card::before { top: 16px; left: 16px; border-width: 1.5px 0 0 1.5px; border-radius: 6px 0 0 0; }
+    .card::after  { bottom: 16px; right: 16px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 6px 0; }
+
+    /* Inner glow pulse */
+    .glow-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      animation: glowPulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50%       { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.5;
+    }
+    .divider-gem { color: var(--gold); font-size: 0.9rem; }
+
+    /* Flower emoji burst */
+    .flower-row {
+      font-size: 1.8rem;
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      animation: floatRow 3s ease-in-out infinite;
+    }
+    @keyframes floatRow {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* Name */
+    .name-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.75;
+      margin-bottom: 6px;
+    }
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 4px;
+      text-shadow: 0 0 30px rgba(201,168,76,0.3);
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { text-shadow: 0 0 20px rgba(201,168,76,0.3); }
+      50%       { text-shadow: 0 0 40px rgba(201,168,76,0.6), 0 0 80px rgba(232,160,176,0.2); }
+    }
+    .title {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--rose);
+      opacity: 0.8;
+    }
+
+    /* English message */
+    .message-en {
+      font-size: 1.15rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.75;
+      opacity: 0.9;
+    }
+
+    /* Georgian message */
+    .message-ka {
+      font-family: 'Noto Serif Georgian', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.9;
+      opacity: 0.88;
+      direction: ltr;
+    }
+
+    /* Gold highlight */
+    .highlight { color: var(--gold-light); font-weight: 400; }
+
+    /* Bottom blessing */
+    .blessing {
+      font-family: 'Noto Serif Georgian', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-top:50px;
+      margin-left: 160px;
+      letter-spacing: 0.05em;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .en-wish {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--rose);
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    /* Candle & cake icon */
+    .cake-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin: 0 auto 8px;
+      animation: cakeBounce 2s ease-in-out infinite;
+    }
+    @keyframes cakeBounce {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50%       { transform: scale(1.08) rotate(2deg); }
+    }
+
+    /* Confetti burst on load */
+    .confetti-piece {
+      position: fixed;
+      width: 8px; height: 14px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confettiFall linear forwards;
+      z-index: 100;
+    }
+    @keyframes confettiFall {
+      0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="petals-container" id="petals"></div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <div class="glow-ring"></div>
+
+      <div class="flower-row">🌸 🌷 🌸</div>
+
+      <p class="name-tag">— Happy Birthday —</p>
+      <h1 class="name">Xatia</h1>
+      <p class="title"> &nbsp;·&nbsp ქალბატონი</p>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-gem">✦</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <p class="message-en">
+        On this beautiful day, the universe<br/>
+        celebrates the gift that is <span class="highlight">you</span>.<br/>
+        May every wish you hold in your heart<br/>
+        bloom like the <span class="highlight">flowers of spring</span>.
+      </p>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-gem">❧</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <p class="message-ka">
+        ამ განსაკუთრებულ დღეს,<br/>
+        გულწრფელად გისურვებთ<br/>
+        <span class="highlight">ბედნიერებას, სიყვარულს</span><br/>
+        და ოცნებების <span class="highlight">ახდენას</span>.
+      </p>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-gem">✦</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <span class="cake-icon">🎂</span>
+      <p class="blessing"> გილოცავთ დაბადების დღეს!</p>
+      <p class="en-wish">Wishing you a magical year ahead</p>
+    </div>
+  </div>
+
+  <script>
+    // --- Stars ---
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        left:${Math.random()*100}%;top:${Math.random()*100}%;
+        width:${size}px;height:${size}px;
+        --d:${(Math.random()*4+2).toFixed(1)}s;
+        --op:${(Math.random()*0.8+0.2).toFixed(2)};
+        animation-delay:${(Math.random()*6).toFixed(1)}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // --- Petals ---
+    const petalsEl = document.getElementById('petals');
+    const petalEmoji = ['🌸','🌷','✨','🌺','💫'];
+    function spawnPetal() {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petalEmoji[Math.floor(Math.random()*petalEmoji.length)];
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        animation-duration:${(Math.random()*6+6).toFixed(1)}s;
+        animation-delay:${(Math.random()*4).toFixed(1)}s;
+        font-size:${(Math.random()*1+0.9).toFixed(1)}rem;
+      `;
+      petalsEl.appendChild(p);
+      setTimeout(() => p.remove(), 14000);
+    }
+    for (let i = 0; i < 12; i++) spawnPetal();
+    setInterval(spawnPetal, 1200);
+
+    // --- Confetti burst on load ---
+    const colors = ['#c9a84c','#e8c97a','#e8a0b0','#a0c8e8','#ffffff','#f5e6d0'];
+    setTimeout(() => {
+      for (let i = 0; i < 60; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.cssText = `
+          left:${Math.random()*100}vw;
+          top:-20px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          animation-duration:${(Math.random()*2+2).toFixed(1)}s;
+          animation-delay:${(Math.random()*1).toFixed(2)}s;
+          transform:rotate(${Math.random()*360}deg);
+          width:${Math.random()*8+4}px;
+          height:${Math.random()*12+6}px;
+        `;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }, 800);
+  </script>
+</body>
+</html>
